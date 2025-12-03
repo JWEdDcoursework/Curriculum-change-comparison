@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iceberg Comparison: Past vs. Current EN101 Initiatives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #e3f2fd 0%, #bbdefb 50%, #0d47a1 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+        
+        .iceberg-section {
+            position: relative;
+        }
+        
+        .initiative-title {
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .past-title {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .current-title {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .water-line {
+            height: 3px;
+            background: linear-gradient(to right, transparent, #0277bd, transparent);
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .water-line::before {
+            content: "WATER LINE";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 5px 15px;
+            color: #0277bd;
+            font-weight: bold;
+            font-size: 0.85em;
+            border: 2px solid #0277bd;
+            border-radius: 20px;
+        }
+        
+        .above-water {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            min-height: 200px;
+            border: 3px solid #0288d1;
+            position: relative;
+        }
+        
+        .above-water::before {
+            content: "VISIBLE CHANGES";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #0288d1;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        
+        .below-water {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            padding: 25px;
+            border-radius: 15px;
+            min-height: 350px;
+            color: white;
+            position: relative;
+            border: 3px solid #1565c0;
+        }
+        
+        .below-water::before {
+            content: "UNDERLYING ISSUES";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #1565c0;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        
+        .change-item {
+            margin: 15px 0;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .change-item strong {
+            color: #0277bd;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .issue-item {
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #64b5f6;
+        }
+        
+        .past .issue-item {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .current .issue-item {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .not-addressed {
+            opacity: 0.7;
+            font-style: italic;
+        }
+        
+        .not-addressed::before {
+            content: "✗ ";
+            color: #ef5350;
+            font-weight: bold;
+            font-style: normal;
+        }
+        
+        .addressed::before {
+            content: "✓ ";
+            color: #66bb6a;
+            font-weight: bold;
+        }
+        
+        .icon {
+            font-size: 1.3em;
+            margin-right: 8px;
+        }
+        
+        .key-insight {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+        
+        .key-insight h3 {
+            color: #f57c00;
+            margin-bottom: 10px;
+        }
+        
+        .key-insight p {
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 1024px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>The Iceberg Analysis</h1>
+        <p class="subtitle">Comparing Surface-Level vs. Systemic Approaches to EN101 Change</p>
+        
+        <div class="comparison-container">
+            <!-- PAST INITIATIVE -->
+            <div class="iceberg-section past">
+                <div class="initiative-title past-title">
+                    <span class="icon">🕒</span>Past Initiative (c. 2021)<br>
+                    <small>Mixed → Homogeneous Sections</small>
+                </div>
+                
+                <div class="above-water">
+                    <div class="change-item">
+                        <strong>Structural Reorganization</strong>
+                        Changed section composition from mixed cohorts (10 ILS + 10 college-ready) to homogeneous sections (20 ILS students only)
+                    </div>
+                    <div class="change-item">
+                        <strong>Quick Implementation</strong>
+                        Faculty vote → immediate scheduling change
+                    </div>
+                    <div class="change-item">
+                        <strong>Minimal Investment</strong>
+                        No new resources, training, or coordination systems required
+                    </div>
+                </div>
+                
+                <div class="water-line"></div>
+                
+                <div class="below-water">
+                    <h4 style="margin-bottom: 15px; color: #64b5f6;">What Remained Unaddressed:</h4>
+                    
+                    <div class="issue-item not-addressed">
+                        <strong>Inconsistent Standards</strong> No common assignments, rubrics, or grading calibration
+                    </div>
+                    
+                    <div class="issue-item not-addressed">
+                        <strong>Variable Instruction</strong> Wide variation in assignment sequences, scaffolding, and expectations
+                    </div>
+                    
+                    <div class="issue-item not-addressed">
+                        <strong>Lack of Coordination</strong> No protocols for EN101-ILS integration or instructor pairing
+                    </div>
+                    
+                    <div class="issue-item not-addressed">
+                        <strong>No Shared Resources</strong> No assignment library, exemplars, or pedagogical support materials
+                    </div>
+                    
+                    <div class="issue-item not-addressed">
+                        <strong>Absent Norming Practices</strong> No calibration sessions or collective standard-setting
+                    </div>
+                    
+                    <div class="issue-item not-addressed">
+                        <strong>Limited Professional Development</strong> No training on co-requisite pedagogy or differentiation
+                    </div>
+                    
+                    <div class="issue-item not-addressed">
+                        <strong>No Coordinator Role</strong> No one responsible for maintaining consistency or supporting instructors
+                    </div>
+                    
+                    <div class="issue-item not-addressed">
+                        <strong>Competing Pedagogies</strong> Faculty philosophical differences remained unaddressed
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #ffebee; border-radius: 8px; border: 2px solid #ef5350;">
+                    <strong style="color: #c62828;">Result After 3 Years:</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px; color: #333;">
+                        <li>No improvement in success rates</li>
+                        <li>Increased faculty workload (doubled section sizes)</li>
+                        <li>New scheduling problems created</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- CURRENT INITIATIVE -->
+            <div class="iceberg-section current">
+                <div class="initiative-title current-title">
+                    <span class="icon">🎯</span>Current Initiative (2025-26)<br>
+                    <small>Addressing Instructional Consistency</small>
+                </div>
+                
+                <div class="above-water">
+                    <div class="change-item">
+                        <strong>Common Course Framework</strong>
+                        Three anchor assignments with shared rubrics and scaffolding guidelines
+                    </div>
+                    <div class="change-item">
+                        <strong>Regular Calibration</strong>
+                        Semester norming sessions, mid-semester check-ins, end-of-term reflection
+                    </div>
+                    <div class="change-item">
+                        <strong>Resource Infrastructure</strong>
+                        Assignment library, exemplar repository, coordinator role with 3-course release
+                    </div>
+                    <div class="change-item">
+                        <strong>Integration Protocols</strong>
+                        Clear guidelines for EN101-ILS coordination and required coordination meetings
+                    </div>
+                </div>
+                
+                <div class="water-line"></div>
+                
+                <div class="below-water">
+                    <h4 style="margin-bottom: 15px; color: #64b5f6;">What This Initiative Addresses:</h4>
+                    
+                    <div class="issue-item addressed">
+                        <strong>Inconsistent Standards</strong> Common anchor assignments + shared rubrics + norming sessions
+                    </div>
+                    
+                    <div class="issue-item addressed">
+                        <strong>Variable Instruction</strong> Scaffolding guidelines + coordinator support + pedagogical strategy database
+                    </div>
+                    
+                    <div class="issue-item addressed">
+                        <strong>Lack of Coordination</strong> Explicit integration guidelines + required coordination meetings + paired instructor training
+                    </div>
+                    
+                    <div class="issue-item addressed">
+                        <strong>No Shared Resources</strong> Digital assignment library + exemplar repository + supplementary materials
+                    </div>
+                    
+                    <div class="issue-item addressed">
+                        <strong>Absent Norming Practices</strong> August calibration + mid-semester check-ins + end-of-term reflection sessions
+                    </div>
+                    
+                    <div class="issue-item addressed">
+                        <strong>Limited Professional Development</strong> Comprehensive onboarding + ongoing coordinator support + collaborative learning
+                    </div>
+                    
+                    <div class="issue-item addressed">
+                        <strong>No Coordinator Role</strong> Designated coordinator with release time to maintain resources and facilitate norming
+                    </div>
+                    
+                    <div class="issue-item addressed">
+                        <strong>Competing Pedagogies</strong> Framework allows instructor autonomy (2 of 5 essays) while ensuring consistency
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px; border: 2px solid #66bb6a;">
+                    <strong style="color: #2e7d32;">Built-in Success Indicators:</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px; color: #333;">
+                        <li>80% inter-rater reliability target</li>
+                        <li>Equity monitoring across pathways</li>
+                        <li>Multiple feedback loops for adjustment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+
+    </div>
+</body>
+</html>
